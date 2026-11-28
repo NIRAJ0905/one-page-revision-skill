@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project 16: /one-page-revision — Agent Skill</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #273549;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --green: #34d399;
+      --amber: #fbbf24;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem 4rem;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+    h1 { font-size: 2rem; letter-spacing: -0.02em; margin-bottom: 0.5rem; }
+    .subtitle { color: var(--muted); font-size: 1.05rem; }
+    .checklist {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 0.75rem;
+      margin: 1.5rem 0 2.25rem;
+    }
+    .check-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .check-icon { color: var(--green); font-weight: bold; }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { color: var(--text); border-color: var(--accent); }
+    .tab-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    .panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+    .panel.active { display: block; }
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .copy-btn {
+      background: var(--accent);
+      color: #0f172a;
+      border: none;
+      padding: 0.45rem 0.9rem;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .copy-btn:hover { opacity: 0.9; }
+    pre {
+      background: #0b1120;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      color: #e2e8f0;
+      white-space: pre-wrap;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    @media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+    }
+    .card h3 { font-size: 1rem; margin-bottom: 0.5rem; color: var(--accent); }
+    .card.bad h3 { color: var(--amber); }
+    ul { padding-left: 1.2rem; font-size: 0.92rem; }
+    li { margin-bottom: 0.35rem; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.75rem 0;
+      font-size: 0.88rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.7rem;
+      text-align: left;
+    }
+    th { background: #0b1120; color: var(--accent); }
+    .sheet-section { margin-bottom: 1.15rem; }
+    .sheet-section h4 {
+      color: var(--accent);
+      font-size: 0.98rem;
+      margin-bottom: 0.4rem;
+      border-bottom: 1px dashed var(--border);
+      padding-bottom: 0.2rem;
+    }
+    footer {
+      margin-top: 2.5rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">GenAI Internship • Week 2 • Section D • Project 16</div>
+      <h1>Your Own Skill: <code>/one-page-revision</code></h1>
+      <p class="subtitle">A portable AI Agent Skill that turns dense lecture notes and chapters into a single-page A4 exam revision sheet.</p>
+    </header>
+
+    <div class="checklist">
+      <div class="check-item"><span class="check-icon">✓</span> Starts cleanly in a fresh session</div>
+      <div class="check-item"><span class="check-icon">✓</span> Tested on 3 distinct subjects</div>
+      <div class="check-item"><span class="check-icon">✓</span> Before vs. After comparison included</div>
+      <div class="check-item"><span class="check-icon">✓</span> Full prompt history in <code>prompts.md</code></div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('skill')">SKILL.md Definition</button>
+      <button class="tab-btn" onclick="showTab('compare')">Without vs. With Skill</button>
+      <button class="tab-btn" onclick="showTab('ex1')">Test 1: Thermodynamics</button>
+      <button class="tab-btn" onclick="showTab('ex2')">Test 2: Piezoelectricity</button>
+      <button class="tab-btn" onclick="showTab('ex3')">Test 3: Binary Search Trees</button>
+    </div>
+
+    <!-- Tab 1: SKILL.md -->
+    <div id="tab-skill" class="panel active">
+      <div class="panel-header">
+        <strong><code>.claude/skills/one-page-revision/SKILL.md</code></strong>
+        <button class="copy-btn" onclick="copySkill()">Copy SKILL.md</button>
+      </div>
+      <pre id="skill-code">---
+name: one-page-revision
+description: Turn a chapter, lecture notes, PDF, or study material into a structured, single-page revision sheet with key definitions, formulas or rules, core mechanisms, common exam traps, and self-check questions. Use whenever the user invokes /one-page-revision or asks for a one-page revision sheet, study cheat sheet, chapter summary, or exam revision notes.
+---
+
+# One-Page Revision Sheet Generator
+
+Transform dense study material (chapters, lecture notes, PDFs, or pasted text) into a crisp, high-yield **single-page revision sheet** optimized for rapid exam recall.
+
+## Core Rules
+1. **Strict Single-Page Density:** Keep the entire output tight enough to fit on **one printed A4 page** (~450–650 words max). Never pad with filler prose, introductions, or conclusions.
+2. **Scannable Hierarchy:** Use bold keywords, compact bullet points, and Markdown tables so a student can scan any concept in under 5 seconds.
+3. **Preserve Technical Accuracy:** Format all equations, units, and constants cleanly using LaTeX (`$inline$` and `$$display$$`).
+4. **Source-Grounded:** Extract facts strictly from the provided notes/chapter.
+
+## Required Output Structure
+### 1. Key Definitions & Core Concepts (5–8 bullets)
+### 2. Essential Formulas, Laws & Rules (Markdown Table)
+### 3. Core Mechanisms & Step-by-Step Processes (3–5 numbered steps)
+### 4. Common Exam Traps & Misconceptions (3–5 Trap → Fix bullets)
+### 5. Rapid Self-Check (4 Questions + Bottom Answer Key)</pre>
+    </div>
+
+    <!-- Tab 2: Comparison -->
+    <div id="tab-compare" class="panel">
+      <div class="panel-header">
+        <strong>Before vs. After Comparison (Thermodynamics Notes)</strong>
+      </div>
+      <div class="grid-2">
+        <div class="card bad">
+          <h3>Without Skill (Generic Prompt)</h3>
+          <ul>
+            <li>Produced 4 long narrative paragraphs that spill onto 2+ pages.</li>
+            <li>Buried equations inside prose without units or usage conditions.</li>
+            <li>Missed critical exam traps (Kelvin conversion, friction myth).</li>
+            <li>Included zero active-recall questions for self-testing.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>With <code>/one-page-revision</code> Skill</h3>
+          <ul>
+            <li>Enforces strict 450–650 word single-page A4 density with zero filler.</li>
+            <li>Extracts every formula into a structured table with variables &amp; units.</li>
+            <li>Highlights explicit <strong>Trap → Fix</strong> warnings for exam mistakes.</li>
+            <li>Ends with 4 conceptual/numerical self-check questions + answer key.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 3: Example 1 -->
+    <div id="tab-ex1" class="panel">
+      <div class="panel-header">
+        <strong>Input 1 Output: Laws of Thermodynamics &amp; Carnot Engine</strong>
+      </div>
+      <div class="sheet-section">
+        <h4>1. Key Definitions &amp; Core Concepts</h4>
+        <ul>
+          <li><strong>Thermal Equilibrium (Zeroth Law):</strong> Condition where two systems in contact exchange no net heat, establishing <strong>temperature</strong>.</li>
+          <li><strong>Adiabatic Process:</strong> Process with <strong>zero heat transfer</strong> (Q = 0); temperature changes solely via work (&Delta;U = &minus;W).</li>
+          <li><strong>Entropy (S):</strong> Measure of microscopic disorder; for any isolated system, &Delta;S &ge; 0 (Second Law).</li>
+          <li><strong>Carnot Engine:</strong> Idealized <strong>reversible</strong> heat engine between T<sub>H</sub> and T<sub>C</sub> setting the upper limit on efficiency.</li>
+        </ul>
+      </div>
+      <div class="sheet-section">
+        <h4>2. Essential Formulas, Laws &amp; Rules</h4>
+        <table>
+          <tr><th>Name</th><th>Formula</th><th>Variables &amp; Units</th><th>When to Use</th></tr>
+          <tr><td>First Law</td><td>&Delta;U = Q &minus; W</td><td>&Delta;U, Q, W in Joules (J)</td><td>Any closed thermodynamic process</td></tr>
+          <tr><td>Carnot Efficiency</td><td>&eta; = 1 &minus; (T<sub>C</sub> / T<sub>H</sub>)</td><td>T<sub>C</sub>, T<sub>H</sub> in <strong>Kelvin (K)</strong></td><td>Max possible efficiency between T<sub>H</sub>, T<sub>C</sub></td></tr>
+        </table>
+      </div>
+      <div class="sheet-section">
+        <h4>3. Common Exam Traps &amp; Misconceptions</h4>
+        <ul>
+          <li><strong>Trap:</strong> Plugging &deg;C into Carnot efficiency &rarr; <strong>Fix:</strong> Convert to Kelvin (K = &deg;C + 273.15).</li>
+          <li><strong>Trap:</strong> Assuming friction is the only reason efficiency &lt; 100% &rarr; <strong>Fix:</strong> Even ideal engines must reject heat Q<sub>C</sub> unless T<sub>C</sub> = 0 K.</li>
+        </ul>
+      </div>
+      <div class="sheet-section">
+        <h4>4. Rapid Self-Check</h4>
+        <ul>
+          <li>1. A Carnot engine runs between 327&deg;C and 27&deg;C. Find max efficiency. <em>(Ans: 50%)</em></li>
+          <li>2. During adiabatic compression of an ideal gas, does T rise or fall? <em>(Ans: Rises, Q=0, W&lt;0 &rArr; &Delta;U&gt;0)</em></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Tab 4: Example 2 -->
+    <div id="tab-ex2" class="panel">
+      <div class="panel-header">
+        <strong>Input 2 Output: Piezoelectric Energy Harvesting</strong>
+      </div>
+      <div class="sheet-section">
+        <h4>1. Key Definitions &amp; Core Concepts</h4>
+        <ul>
+          <li><strong>Direct Piezoelectric Effect:</strong> Electric charge generation under applied <strong>mechanical stress</strong>.</li>
+          <li><strong>33-Mode vs. 31-Mode:</strong> Force parallel to poling (compression stacks) vs. perpendicular (bending cantilevers).</li>
+          <li><strong>PZT vs. PVDF:</strong> PZT ceramic yields high charge (d<sub>33</sub>) but is brittle; PVDF polymer is flexible with lower output.</li>
+        </ul>
+      </div>
+      <div class="sheet-section">
+        <h4>2. Essential Formulas, Laws &amp; Rules</h4>
+        <table>
+          <tr><th>Name</th><th>Formula</th><th>Variables &amp; Units</th><th>When to Use</th></tr>
+          <tr><td>Generated Charge</td><td>Q = d<sub>33</sub> &middot; F</td><td>Q (C), d<sub>33</sub> (C/N), F (N)</td><td>Compressive force on piezo stack</td></tr>
+          <tr><td>Optimal Load</td><td>R<sub>opt</sub> = 1 / (2&pi;fC<sub>p</sub>)</td><td>R (&Omega;), f (Hz), C<sub>p</sub> (F)</td><td>Maximum AC power transfer</td></tr>
+        </table>
+      </div>
+      <div class="sheet-section">
+        <h4>3. Common Exam Traps &amp; Misconceptions</h4>
+        <ul>
+          <li><strong>Trap:</strong> Connecting a DC load directly to piezo terminals &rarr; <strong>Fix:</strong> Output is high-voltage AC; rectify and buffer first.</li>
+          <li><strong>Trap:</strong> Expecting continuous DC power from static weight &rarr; <strong>Fix:</strong> Requires dynamic stress (dF/dt &ne; 0).</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Tab 5: Example 3 -->
+    <div id="tab-ex3" class="panel">
+      <div class="panel-header">
+        <strong>Input 3 Output: Binary Search Trees (BST)</strong>
+      </div>
+      <div class="sheet-section">
+        <h4>1. Key Definitions &amp; Core Concepts</h4>
+        <ul>
+          <li><strong>BST Invariant:</strong> Left subtree keys &lt; Node.key &lt; Right subtree keys at every node.</li>
+          <li><strong>Inorder Successor:</strong> Minimum key in the right subtree (leftmost descendant of right child).</li>
+          <li><strong>Skewed BST:</strong> Degenerate tree (h = n &minus; 1) created by inserting sorted keys.</li>
+        </ul>
+      </div>
+      <div class="sheet-section">
+        <h4>2. Essential Operations &amp; Complexity</h4>
+        <table>
+          <tr><th>Operation</th><th>Balanced</th><th>Skewed</th><th>Key Rule</th></tr>
+          <tr><td>Search / Insert / Delete</td><td>O(log n)</td><td>O(n)</td><td>2-child delete swaps with inorder successor</td></tr>
+          <tr><td>Inorder Traversal</td><td>&Theta;(n)</td><td>&Theta;(n)</td><td>Left &rarr; Root &rarr; Right yields sorted order</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <footer>
+      Bharat Space Education Research Centre &bull; GenAI Internship Week 2 &bull; Project 16
+    </footer>
+  </div>
+
+  <script>
+    function showTab(id) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + id).classList.add('active');
+      event.target.classList.add('active');
+    }
+    function copySkill() {
+      const text = document.getElementById('skill-code').innerText;
+      navigator.clipboard.writeText(text);
+      const btn = document.querySelector('.copy-btn');
+      btn.innerText = 'Copied!';
+      setTimeout(() => btn.innerText = 'Copy SKILL.md', 1500);
+    }
+  </script>
+</body>
+</html>

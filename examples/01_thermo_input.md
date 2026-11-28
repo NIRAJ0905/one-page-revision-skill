@@ -1,0 +1,7 @@
+# Lecture Notes: Laws of Thermodynamics & Carnot Engine
+Thermodynamics studies heat, work, and energy transfer.
+- Zeroth Law: If system A is in thermal equilibrium with B, and B with C, then A and C are in thermal equilibrium (defines temperature).
+- First Law: Conservation of energy. Change in internal energy dU = Q - W, where Q is heat added to the system and W is work done BY the system. For an isothermal ideal gas process, dU = 0 so Q = W. For an adiabatic process, Q = 0 so dU = -W.
+- Second Law: Heat cannot spontaneously flow from a colder body to a hotter body without external work (Clausius). No heat engine operating in a cycle can convert all absorbed heat into work (Kelvin-Planck). Total entropy of an isolated system always increases or remains constant (dS >= 0).
+- Carnot Cycle: An idealized reversible heat engine operating between two thermal reservoirs at absolute temperatures T_H (hot) and T_C (cold) in Kelvin. Consists of 4 steps: (1) Isothermal expansion at T_H (absorbs Q_H), (2) Adiabatic expansion (temperature drops from T_H to T_C), (3) Isothermal compression at T_C (rejects Q_C), (4) Adiabatic compression (temperature rises from T_C to T_H).
+- Carnot Efficiency: eta = 1 - (T_C / T_H) = 1 - (Q_C / Q_H). Note: Temperatures MUST be in Kelvin (K = C + 273.15). No real engine can exceed Carnot efficiency, and even an ideal Carnot engine cannot reach 100% efficiency unless T_C = 0 K (which is unattainable by the Third Law).
