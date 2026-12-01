@@ -74,6 +74,21 @@
       box-shadow: 0 8px 24px rgba(96, 165, 250, 0.22);
     }
     .brand-meta { color: var(--muted); font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; }
+    .topbar-actions { display: flex; align-items: center; gap: 10px; }
+    .print-btn {
+      min-height: 38px;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: rgba(15, 29, 48, 0.72);
+      color: var(--ink);
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-weight: 800;
+      transition: 160ms ease;
+    }
+    .print-btn:hover { border-color: rgba(103, 232, 249, 0.5); transform: translateY(-1px); }
+    .print-btn:focus-visible { outline: 3px solid rgba(251, 191, 36, 0.55); outline-offset: 3px; }
 
     .hero {
       display: grid;
@@ -278,6 +293,46 @@
       font-size: 0.92rem;
     }
     .sheet-section h4::after { content: ""; height: 1px; flex: 1; background: var(--line); }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      counter-reset: step;
+    }
+    .step {
+      position: relative;
+      min-height: 82px;
+      padding: 12px 10px 10px 42px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: rgba(7, 17, 31, 0.42);
+      color: #cbd7e6;
+      font-size: 0.78rem;
+      counter-increment: step;
+    }
+    .step::before {
+      content: counter(step);
+      position: absolute;
+      left: 10px;
+      top: 12px;
+      width: 22px;
+      height: 22px;
+      display: grid;
+      place-items: center;
+      border-radius: 7px;
+      background: var(--cyan);
+      color: #07111f;
+      font-weight: 900;
+    }
+    .answer-key {
+      margin-top: 12px;
+      padding: 11px 12px;
+      border-left: 3px solid var(--lime);
+      border-radius: 8px;
+      background: rgba(163, 230, 53, 0.07);
+      color: #dce8c7;
+      font-size: 0.8rem;
+    }
     table { width: 100%; border-collapse: separate; border-spacing: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 10px; font-size: 0.82rem; }
     th, td { padding: 10px 11px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
     th { color: var(--cyan); background: rgba(7, 17, 31, 0.72); }
@@ -300,11 +355,14 @@
       .hero { grid-template-columns: 1fr; padding-top: 42px; }
       .hero-card { max-width: 360px; }
       .checklist { grid-template-columns: repeat(2, 1fr); }
+      .steps { grid-template-columns: repeat(2, 1fr); }
       .tabs-shell { top: 72px; }
     }
     @media (max-width: 580px) {
       .topbar { height: 64px; }
       .brand-meta { display: none; }
+      .steps { grid-template-columns: 1fr; }
+      .step { min-height: 68px; }
       .hero { padding-top: 34px; }
       h1 { font-size: 3rem; }
       .checklist { grid-template-columns: 1fr; }
@@ -336,7 +394,10 @@
         <span class="brand-mark" aria-hidden="true">/</span>
         <span>Revision Skill</span>
       </div>
-      <span class="brand-meta">Project 16 · Week 2</span>
+      <div class="topbar-actions">
+        <span class="brand-meta">Project 16 · Week 2</span>
+        <button class="print-btn" type="button" onclick="window.print()" aria-label="Print the selected revision sheet">Print sheet</button>
+      </div>
     </div>
   </nav>
 
@@ -456,11 +517,21 @@ Transform dense study material (chapters, lecture notes, PDFs, or pasted text) i
           </ul>
         </section>
         <section class="sheet-section">
+          <h4>Core Mechanism</h4>
+          <div class="steps">
+            <div class="step"><strong>Hot isothermal expansion</strong><br>Absorb Q<sub>H</sub>; do work at T<sub>H</sub>.</div>
+            <div class="step"><strong>Adiabatic expansion</strong><br>Q = 0; temperature falls to T<sub>C</sub>.</div>
+            <div class="step"><strong>Cold isothermal compression</strong><br>Reject Q<sub>C</sub> at T<sub>C</sub>.</div>
+            <div class="step"><strong>Adiabatic compression</strong><br>Rise back to T<sub>H</sub>; close cycle.</div>
+          </div>
+        </section>
+        <section class="sheet-section">
           <h4>Rapid Self-Check</h4>
           <ul>
             <li>Carnot engine at 327°C and 27°C: maximum efficiency? <em>Answer: 50%</em></li>
             <li>During adiabatic compression, does temperature rise or fall? <em>Answer: Rises</em></li>
           </ul>
+          <div class="answer-key"><strong>Answer key:</strong> 50% · Temperature rises.</div>
         </section>
       </div>
     </div>
@@ -493,6 +564,23 @@ Transform dense study material (chapters, lecture notes, PDFs, or pasted text) i
             <li><strong>Trap:</strong> Expecting DC from a constant static load → <strong>Fix:</strong> Piezo generation requires changing stress.</li>
           </ul>
         </section>
+        <section class="sheet-section">
+          <h4>Core Mechanism</h4>
+          <div class="steps">
+            <div class="step"><strong>Mechanical excitation</strong><br>A force applies stress.</div>
+            <div class="step"><strong>Charge separation</strong><br>Dipoles produce AC charge.</div>
+            <div class="step"><strong>Rectification</strong><br>Convert AC to unidirectional DC.</div>
+            <div class="step"><strong>Buffering</strong><br>Store charge and regulate output.</div>
+          </div>
+        </section>
+        <section class="sheet-section">
+          <h4>Rapid Self-Check</h4>
+          <ul>
+            <li>Which mode uses force parallel to the poling direction? <em>33-mode</em></li>
+            <li>If frequency doubles, what happens to optimal load resistance? <em>It halves</em></li>
+          </ul>
+          <div class="answer-key"><strong>Answer key:</strong> 33-mode · Optimal load halves.</div>
+        </section>
       </div>
     </div>
 
@@ -516,6 +604,23 @@ Transform dense study material (chapters, lecture notes, PDFs, or pasted text) i
               <tr><td>Inorder Traversal</td><td>Θ(n)</td><td>Θ(n)</td><td>Left → Root → Right gives sorted order</td></tr>
             </tbody>
           </table>
+        </section>
+        <section class="sheet-section">
+          <h4>Deletion Mechanism</h4>
+          <div class="steps">
+            <div class="step"><strong>Leaf</strong><br>Set the parent pointer to NULL.</div>
+            <div class="step"><strong>One child</strong><br>Link the parent directly to it.</div>
+            <div class="step"><strong>Two children</strong><br>Find the inorder successor.</div>
+            <div class="step"><strong>Replace & delete</strong><br>Copy successor key and remove successor.</div>
+          </div>
+        </section>
+        <section class="sheet-section">
+          <h4>Rapid Self-Check</h4>
+          <ul>
+            <li>What does inorder traversal output? <em>Ascending sorted order</em></li>
+            <li>Sorted insertion creates which shape and complexity? <em>Skewed chain, O(n)</em></li>
+          </ul>
+          <div class="answer-key"><strong>Answer key:</strong> Sorted order · Skewed chain / O(n).</div>
         </section>
       </div>
     </div>
@@ -546,18 +651,36 @@ Transform dense study material (chapters, lecture notes, PDFs, or pasted text) i
         await navigator.clipboard.writeText(text);
         button.innerText = 'Copied!';
       } catch {
-        const range = document.createRange();
-        range.selectNodeContents(document.getElementById('skill-code'));
-        const selection = window.getSelection();
-        selection.removeAllRanges();
-        selection.addRange(range);
-        button.innerText = 'Selected';
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        button.innerText = document.execCommand('copy') ? 'Copied!' : 'Copy failed';
+        document.body.removeChild(textarea);
       }
       setTimeout(() => button.innerText = 'Copy skill', 1500);
     }
 
+    document.querySelectorAll('.tab-btn').forEach((tab, index, tabs) => {
+      tab.addEventListener('keydown', event => {
+        if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+        event.preventDefault();
+        let nextIndex = index;
+        if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+        if (event.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
+        if (event.key === 'Home') nextIndex = 0;
+        if (event.key === 'End') nextIndex = tabs.length - 1;
+        tabs[nextIndex].focus();
+        tabs[nextIndex].click();
+      });
+    });
+
     const initialTab = location.hash.replace('#', '');
-    const matchingButton = document.querySelector('[aria-controls="tab-' + CSS.escape(initialTab) + '"]');
+    const matchingButton = Array.from(document.querySelectorAll('.tab-btn'))
+      .find(tab => tab.getAttribute('aria-controls') === 'tab-' + initialTab);
     if (matchingButton) showTab(initialTab, matchingButton);
   </script>
 </body>
